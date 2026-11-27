@@ -4,7 +4,7 @@ import { Check, CalendarDays, X } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
 import { PageIntro, seo } from "@/components/site/SiteHeader";
 import { SERVICES, STYLISTS, formatCad, formatDuration } from "@/lib/salon-data";
-import { availableSlots, dateKey, isDateBookable, parseDateKey, stylistOffers, validateBooking, type BookingErrors, type DemoBooking } from "@/lib/booking";
+import { availableSlots, dateKey, isDateBookable, parseDateKey, parseStoredBookings, stylistOffers, validateBooking, type BookingErrors, type DemoBooking } from "@/lib/booking";
 
 export const Route = createFileRoute("/book")({
   validateSearch: (s: Record<string, unknown>): { service?: string; stylist?: string } => ({
@@ -33,7 +33,7 @@ function Book() {
   const errRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    try { const raw = localStorage.getItem(STORE); if (raw) setBookings(JSON.parse(raw) as DemoBooking[]); } catch { /* ignore */ }
+    try { setBookings(parseStoredBookings(localStorage.getItem(STORE))); } catch { /* storage may be unavailable */ }
   }, []);
   const persist = (b: DemoBooking[]) => { setBookings(b); try { localStorage.setItem(STORE, JSON.stringify(b)); } catch { /* ignore */ } };
 
@@ -52,7 +52,8 @@ function Book() {
     const errs = validateBooking({ ...(serviceId ? { serviceId } : {}), ...(stylistId ? { stylistId } : {}), ...(date ? { date } : {}), ...(time ? { time } : {}), acknowledged: ack }, bookings, today);
     setErrors(errs);
     if (Object.keys(errs).length) { requestAnimationFrame(() => errRef.current?.focus()); return; }
-    const b: DemoBooking = { id: `demo-${Date.now()}`, serviceId: serviceId!, stylistId: stylistId!, date: date!, time: time! };
+    if (!serviceId || !stylistId || !date || !time) return;
+    const b: DemoBooking = { id: `demo-${Date.now()}`, serviceId, stylistId, date, time };
     persist([...bookings, b]);
     setConfirmed(b);
   };
@@ -65,7 +66,7 @@ function Book() {
   };
 
   const sectionCls = "border-t border-border py-10";
-  const stepTitle = (n: string, t: string) => <legend className="flex items-baseline gap-4"><span className="font-display text-3xl text-champagne">{n}</span><span className="font-display text-3xl">{t}</span></legend>;
+  const stepTitle = (n: string, t: string) => <legend className="flex items-baseline gap-4"><span className="font-display text-3xl text-gold-ink">{n}</span><span className="font-display text-3xl">{t}</span></legend>;
   const err = (k: keyof BookingErrors) => errors[k] ? <p id={`err-${k}`} className="mt-3 text-sm text-destructive">{errors[k]}</p> : null;
   const chip = (on: boolean) => `rounded-sm border px-4 py-3 text-left transition-colors ${on ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-champagne"}`;
 

@@ -61,6 +61,26 @@ export function availableSlots(serviceId: string, stylistId: string, date: strin
   return out;
 }
 
+/** Browser storage is untrusted; restore only well-formed, non-personal demo fields. */
+export function parseStoredBookings(raw: string | null): DemoBooking[] {
+  if (!raw) return [];
+  try {
+    const data: unknown = JSON.parse(raw);
+    if (!Array.isArray(data)) return [];
+    return data.flatMap((entry: unknown): DemoBooking[] => {
+      if (!entry || typeof entry !== "object") return [];
+      const row = entry as Record<string, unknown>;
+      const id = row["id"], serviceId = row["serviceId"], stylistId = row["stylistId"], date = row["date"], time = row["time"];
+      if (typeof id !== "string" || !id || typeof serviceId !== "string" || typeof stylistId !== "string" || typeof date !== "string" || typeof time !== "string") return [];
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || dateKey(parseDateKey(date)) !== date || !stylistOffers(stylistId, serviceId)) return [];
+      if (!availableSlots(serviceId, stylistId, date, []).includes(time)) return [];
+      return [{ id, serviceId, stylistId, date, time }];
+    });
+  } catch {
+    return [];
+  }
+}
+
 export type BookingErrors = Partial<Record<"service" | "stylist" | "date" | "time" | "acknowledge", string>>;
 
 export function validateBooking(

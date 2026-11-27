@@ -54,7 +54,7 @@ function Index() {
         <ul className="mt-14 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-3">
           {SERVICES.filter((s) => featured.includes(s.id)).map((s, i) => (
             <li key={s.id} className="bg-background p-10 transition-colors hover:bg-muted">
-              <p className="font-display text-5xl text-champagne">0{i + 1}</p>
+              <p className="font-display text-5xl text-gold-ink">0{i + 1}</p>
               <h3 className="mt-8 text-3xl">{s.name}</h3>
               <p className="mt-3 text-muted-foreground">{s.description}</p>
               <p className="mt-8 text-sm tracking-[0.15em] uppercase">{formatCad(s.priceCad)} · {formatDuration(s.durationMin)}</p>

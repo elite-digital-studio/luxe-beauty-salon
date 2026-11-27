@@ -33,3 +33,5 @@ use the editor.
 - Luxe Beauty Salon is a fictional portfolio demo: no backend; demo bookings live in browser localStorage only. Why: user forbade real bookings, payments and personal data collection.
 - Booking rules (hours, slots, validation) live in src/lib/booking.ts with tests in src/test/booking.test.ts. Why: keep logic pure and testable apart from UI.
 - Contact details are bracketed placeholders, never invented real addresses/phones/emails. Why: user requirement.
+- Restore browser bookings through the pure storage parser, never a JSON type cast. Why: damaged storage must not crash the booking page or restore extra fields.
+- Serve the existing font families through local Fontsource CSS. Why: preserve typography without third-party font requests.

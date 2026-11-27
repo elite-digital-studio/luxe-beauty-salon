@@ -8,6 +8,7 @@ export const Route = createFileRoute("/services")({
 });
 
 const CATS: ServiceCategory[] = ["Hair", "Colour", "Nails", "Skin & Brows", "Bridal"];
+const categoryId = (category: ServiceCategory) => `cat-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
 function Services() {
   return (
@@ -17,8 +18,8 @@ function Services() {
       </PageIntro>
       <div className="mx-auto max-w-5xl px-5 py-20 md:px-8">
         {CATS.map((c) => (
-          <section key={c} aria-labelledby={`cat-${c}`} className="mb-20">
-            <h2 id={`cat-${c}`} className="border-b border-champagne/60 pb-4 text-4xl">{c}</h2>
+          <section key={c} aria-labelledby={categoryId(c)} className="mb-20">
+            <h2 id={categoryId(c)} className="border-b border-champagne/60 pb-4 text-4xl">{c}</h2>
             <ul>
               {SERVICES.filter((s) => s.category === c).map((s) => (
                 <li key={s.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-6 border-b border-border py-7">

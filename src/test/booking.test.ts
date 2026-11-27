@@ -1,9 +1,28 @@
 import { describe, expect, it } from "vitest";
-import { availableSlots, isDateBookable, validateBooking, type DemoBooking } from "@/lib/booking";
+import { availableSlots, isDateBookable, parseStoredBookings, validateBooking, type DemoBooking } from "@/lib/booking";
 
 const today = new Date(2026, 10, 27); // Fri Nov 27 2026
 
 describe("demo booking rules", () => {
+  it("recovers from damaged local demo storage instead of passing non-arrays to the page", () => {
+    for (const raw of [null, "{", "{}", "null", "42", '[null, {}, {"date":123}]']) {
+      expect(parseStoredBookings(raw)).toEqual([]);
+    }
+  });
+  it("keeps valid saved bookings and drops malformed rows", () => {
+    const booking: DemoBooking = { id: "saved-demo", serviceId: "signature-cut", stylistId: "amelie", date: "2026-11-28", time: "12:00" };
+    expect(parseStoredBookings(JSON.stringify([
+      booking,
+      { ...booking, date: "2026-11-31" },
+      { ...booking, time: "24:00" },
+      { ...booking, stylistId: "jun" },
+      { ...booking, serviceId: "missing" },
+    ]))).toEqual([booking]);
+  });
+  it("restores only demo appointment fields, never extra personal details", () => {
+    const booking: DemoBooking = { id: "saved-demo", serviceId: "signature-cut", stylistId: "amelie", date: "2026-11-28", time: "12:00" };
+    expect(parseStoredBookings(JSON.stringify([{ ...booking, name: "Sample", email: "sample@example.invalid" }]))).toEqual([booking]);
+  });
   it("rejects today, Sundays/Mondays and dates beyond 60 days", () => {
     expect(isDateBookable(new Date(2026, 10, 27), today)).toBe(false);
     expect(isDateBookable(new Date(2026, 10, 28), today)).toBe(true); // Sat
