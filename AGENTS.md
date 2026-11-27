@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Luxe Beauty Salon is a fictional portfolio demo: no backend; demo bookings live in browser localStorage only. Why: user forbade real bookings, payments and personal data collection.
+- Booking rules (hours, slots, validation) live in src/lib/booking.ts with tests in src/test/booking.test.ts. Why: keep logic pure and testable apart from UI.
+- Contact details are bracketed placeholders, never invented real addresses/phones/emails. Why: user requirement.
