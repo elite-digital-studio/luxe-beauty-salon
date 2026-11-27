@@ -8,6 +8,7 @@ import interior from "@/assets/salon-interior.jpg";
 import { PageIntro, seo } from "@/components/site/SiteHeader";
 
 export const Route = createFileRoute("/gallery")({
+  staticData: { sitemap: true },
   head: () => seo("Gallery — Luxe Beauty Salon", "Editorial beauty imagery for the fictional Luxe Beauty Salon concept: colour, styling, nails and bridal."),
   component: Gallery,
 });

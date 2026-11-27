@@ -4,6 +4,7 @@ import { FAQS } from "@/lib/salon-data";
 import { PageIntro, seo } from "@/components/site/SiteHeader";
 
 export const Route = createFileRoute("/faq")({
+  staticData: { sitemap: true },
   head: () => ({
     ...seo("FAQ — Luxe Beauty Salon (demo)", "Answers about the fictional Luxe Beauty Salon concept, demo bookings and sample pricing."),
     scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }],

@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://velvet-glow-salon-demo.lovable.app/sitemap.xml

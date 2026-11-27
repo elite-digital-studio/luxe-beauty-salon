@@ -3,6 +3,7 @@ import { STYLISTS } from "@/lib/salon-data";
 import { PageIntro, seo } from "@/components/site/SiteHeader";
 
 export const Route = createFileRoute("/stylists")({
+  staticData: { sitemap: true },
   head: () => seo("Stylists (fictional) — Luxe Beauty Salon", "Meet the fictional team of the Luxe Beauty Salon concept website."),
   component: Stylists,
 });
@@ -24,7 +25,7 @@ function Stylists() {
             <p className="text-sm tracking-[0.15em] text-muted-foreground uppercase">{s.title}</p>
             <p className="mt-4 grow text-muted-foreground">{s.bio}</p>
             <p className="mt-4 text-sm">{s.specialties.join(" · ")}</p>
-            <Link to="/book" search={{ stylist: s.id }} className="mt-6 text-xs tracking-[0.18em] uppercase underline decoration-champagne underline-offset-8" aria-label={`Demo book with ${s.name}`}>Demo book with {s.name.split(" ")[0]}</Link>
+            <Link to="/book" search={{ stylist: s.id }} className="touch-link mt-6 text-xs tracking-[0.18em] uppercase underline decoration-champagne underline-offset-8" aria-label={`Demo book with ${s.name}`}>Demo book with {s.name.split(" ")[0]}</Link>
           </li>
         ))}
       </ul>

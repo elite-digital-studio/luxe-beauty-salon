@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export const NAV = [
   { to: "/services", label: "Services" },
@@ -24,7 +25,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 py-4 md:px-8">
-        <Link to="/" className="group min-w-0" aria-label="Luxe Beauty Salon, home">
+        <Link to="/" className="group flex min-h-11 min-w-0 flex-col justify-center" aria-label="Luxe Beauty Salon, home">
           <span className="block font-display text-2xl leading-none tracking-wide md:text-[1.7rem]">Luxe</span>
           <span className="block text-[0.6rem] tracking-[0.42em] text-gold-ink uppercase">Beauty Salon</span>
         </Link>
@@ -32,7 +33,7 @@ export function SiteHeader() {
           <ul className="flex items-center gap-8 text-sm">
             {NAV.map((n) => (
               <li key={n.to}>
-                <Link to={n.to} className="relative py-2 text-foreground/80 transition-colors hover:text-foreground data-[status=active]:text-foreground data-[status=active]:after:absolute data-[status=active]:after:inset-x-0 data-[status=active]:after:-bottom-0.5 data-[status=active]:after:h-px data-[status=active]:after:bg-champagne">
+                <Link to={n.to} className="touch-link relative py-2 text-foreground/80 transition-colors hover:text-foreground data-[status=active]:text-foreground data-[status=active]:after:absolute data-[status=active]:after:inset-x-0 data-[status=active]:after:-bottom-0.5 data-[status=active]:after:h-px data-[status=active]:after:bg-champagne">
                   {n.label}
                 </Link>
               </li>
@@ -40,10 +41,12 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex shrink-0 items-center gap-3">
-          <Link to="/book" className="hidden rounded-full bg-primary px-6 py-2.5 text-xs tracking-[0.2em] text-primary-foreground uppercase transition-opacity hover:opacity-90 sm:inline-block">
+          <Link to="/book" className="hidden min-h-11 items-center rounded-full bg-primary px-6 py-2.5 text-xs tracking-[0.2em] text-primary-foreground uppercase transition-opacity hover:opacity-90 sm:inline-flex">
             Book a demo
           </Link>
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             type="button"
             className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border lg:hidden"
             aria-expanded={open}
@@ -52,7 +55,7 @@ export function SiteHeader() {
             onClick={() => setOpen((o) => !o)}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          </Button>
         </div>
       </div>
       {open && (
@@ -86,7 +89,7 @@ export function SiteFooter() {
         <nav aria-label="Footer">
           <ul className="grid grid-cols-2 gap-3 text-sm text-primary-foreground/80">
             {[...NAV, { to: "/book", label: "Book a demo" } as const].map((n) => (
-              <li key={n.to}><Link to={n.to} className="hover:text-champagne">{n.label}</Link></li>
+              <li key={n.to}><Link to={n.to} className="touch-link hover:text-champagne">{n.label}</Link></li>
             ))}
           </ul>
         </nav>

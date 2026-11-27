@@ -2,11 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, CalendarDays, X } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
+import { Button } from "@/components/ui/button";
 import { PageIntro, seo } from "@/components/site/SiteHeader";
 import { SERVICES, STYLISTS, formatCad, formatDuration } from "@/lib/salon-data";
 import { availableSlots, dateKey, isDateBookable, parseDateKey, parseStoredBookings, stylistOffers, validateBooking, type BookingErrors, type DemoBooking } from "@/lib/booking";
 
 export const Route = createFileRoute("/book")({
+  staticData: { sitemap: true },
   validateSearch: (s: Record<string, unknown>): { service?: string; stylist?: string } => ({
     ...(typeof s["service"] === "string" ? { service: s["service"] } : {}),
     ...(typeof s["stylist"] === "string" ? { stylist: s["stylist"] } : {}),
@@ -137,7 +139,8 @@ function Book() {
                     selected={date ? parseDateKey(date) : undefined}
                     onSelect={(d) => setDate(d ? dateKey(d) : undefined)}
                     disabled={(d) => !isDateBookable(d, today)}
-                    className="pointer-events-auto p-3"
+                    className="pointer-events-auto p-3 [--cell-size:2.25rem] min-[375px]:[--cell-size:2.75rem]"
+                    classNames={{ month_caption: "flex min-h-11 w-full items-center justify-center px-11", button_previous: "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring", button_next: "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring" }}
                   />
                 </div>
                 {date && <p className="mt-3 flex items-center gap-2 text-sm"><CalendarDays className="h-4 w-4 text-gold-ink" /> {longDate(date)}</p>}
@@ -161,7 +164,7 @@ function Book() {
               </fieldset>
 
               <div className={sectionCls}>
-                <label className="flex items-start gap-3 text-sm">
+                <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm">
                   <input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} className="mt-1 h-4 w-4 accent-primary" aria-invalid={!!errors.acknowledge} />
                   <span>I understand this is a <strong>demo booking</strong> for a fictional salon — no real appointment, payment or personal data.</span>
                 </label>
@@ -197,13 +200,13 @@ function Book() {
                   return (
                     <li key={b.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border border-border bg-card p-4 text-sm">
                       <div className="min-w-0"><p className="font-medium">{sv?.name}</p><p className="text-muted-foreground">{st?.name} · {longDate(b.date)} · {b.time}</p></div>
-                      <button type="button" onClick={() => cancel(b.id)} className="inline-flex items-center gap-1 text-xs tracking-[0.12em] text-destructive uppercase" aria-label={`Cancel demo booking: ${sv?.name ?? ""} on ${b.date} at ${b.time}`}><X className="h-3.5 w-3.5" />Cancel</button>
+                      <Button variant="ghost" type="button" onClick={() => cancel(b.id)} className="min-h-11 min-w-11 gap-1 px-1 text-xs tracking-[0.12em] text-destructive uppercase" aria-label={`Cancel demo booking: ${sv?.name ?? ""} on ${b.date} at ${b.time}`}><X className="h-3.5 w-3.5" />Cancel</Button>
                     </li>
                   );
                 })}
               </ul>
             )}
-            {bookings.length > 1 && <button type="button" onClick={() => { persist([]); setConfirmed(undefined); setStatus("All demo bookings cleared."); }} className="mt-4 text-xs tracking-[0.15em] uppercase underline underline-offset-4">Clear all demo bookings</button>}
+            {bookings.length > 1 && <Button variant="link" type="button" onClick={() => { persist([]); setConfirmed(undefined); setStatus("All demo bookings cleared."); }} className="mt-4 min-h-11 px-0 text-xs tracking-[0.15em] uppercase underline underline-offset-4">Clear all demo bookings</Button>}
           </section>
         </aside>
       </div>

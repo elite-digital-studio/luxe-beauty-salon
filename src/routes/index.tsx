@@ -8,6 +8,7 @@ import { SERVICES, formatCad, formatDuration } from "@/lib/salon-data";
 import { seo } from "@/components/site/SiteHeader";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => seo("Luxe Beauty Salon — Fictional premium salon concept", "A fictional luxury hair, colour, nail and skin salon concept website with sample menu and interactive demo booking."),
   component: Index,
 });
@@ -49,7 +50,7 @@ function Index() {
             <p className="eyebrow">Signature services</p>
             <h2 className="mt-4 text-4xl md:text-5xl">The menu, edited.</h2>
           </div>
-          <Link to="/services" className="text-sm tracking-[0.18em] uppercase underline decoration-champagne underline-offset-8">All services</Link>
+          <Link to="/services" className="touch-link text-sm tracking-[0.18em] uppercase underline decoration-champagne underline-offset-8">All services</Link>
         </div>
         <ul className="mt-14 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-3">
           {SERVICES.filter((s) => featured.includes(s.id)).map((s, i) => (
@@ -70,7 +71,7 @@ function Index() {
             <p className="eyebrow text-champagne!">The philosophy</p>
             <blockquote className="mt-6 font-display text-4xl leading-tight italic md:text-5xl">“Unhurried appointments, honest advice, and finishes that feel like you — only more so.”</blockquote>
             <p className="mt-6 text-primary-foreground/70">— Sample brand statement for this fictional concept</p>
-            <Link to="/about" className="mt-10 inline-block text-sm tracking-[0.18em] text-champagne uppercase underline underline-offset-8">Our story</Link>
+            <Link to="/about" className="touch-link mt-10 text-sm tracking-[0.18em] text-champagne uppercase underline underline-offset-8">Our story</Link>
           </div>
         </div>
       </section>
@@ -83,7 +84,7 @@ function Index() {
             <img key={i} src={src} alt={alt} loading="lazy" width={1024} height={1536} className={`aspect-[3/4] w-full object-cover ${i === 2 ? "col-span-2 md:col-span-1" : ""} ${i === 1 ? "md:mt-12" : ""}`} />
           ))}
         </div>
-        <div className="mt-10 text-center"><Link to="/gallery" className="text-sm tracking-[0.18em] uppercase underline decoration-champagne underline-offset-8">See the full gallery</Link></div>
+        <div className="mt-10 text-center"><Link to="/gallery" className="touch-link text-sm tracking-[0.18em] uppercase underline decoration-champagne underline-offset-8">See the full gallery</Link></div>
       </section>
 
       <section className="mx-auto max-w-5xl px-5 md:px-8">

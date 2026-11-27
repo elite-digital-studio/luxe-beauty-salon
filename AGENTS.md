@@ -35,3 +35,4 @@ use the editor.
 - Contact details are bracketed placeholders, never invented real addresses/phones/emails. Why: user requirement.
 - Restore browser bookings through the pure storage parser, never a JSON type cast. Why: damaged storage must not crash the booking page or restore extra fields.
 - Serve the existing font families through local Fontsource CSS. Why: preserve typography without third-party font requests.
+- Sitemap URLs derive from the router's explicit staticData.sitemap decisions; omit fallback lastmod values. Why: keep public-page discovery accurate without invented timestamps.

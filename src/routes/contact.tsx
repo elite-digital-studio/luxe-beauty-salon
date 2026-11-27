@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageIntro, seo } from "@/components/site/SiteHeader";
 
 export const Route = createFileRoute("/contact")({
+  staticData: { sitemap: true },
   head: () => seo("Contact — Luxe Beauty Salon (fictional)", "Contact page layout for the fictional Luxe Beauty Salon concept. Details shown are placeholders."),
   component: Contact,
 });

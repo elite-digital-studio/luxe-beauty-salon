@@ -3,6 +3,7 @@ import interior from "@/assets/salon-interior.jpg";
 import { PageIntro, seo } from "@/components/site/SiteHeader";
 
 export const Route = createFileRoute("/about")({
+  staticData: { sitemap: true },
   head: () => seo("About — Luxe Beauty Salon (fictional concept)", "The story and values behind the fictional Luxe Beauty Salon concept website."),
   component: About,
 });
