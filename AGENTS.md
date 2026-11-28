@@ -38,3 +38,4 @@ use the editor.
 - Sitemap URLs derive from the router's explicit staticData.sitemap decisions; omit fallback lastmod values. Why: keep public-page discovery accurate without invented timestamps.
 
 - Store new generated media through asset pointers and use a shared comparison control for transformations. Why: keep imagery lightweight and keyboard-accessible.
+- Keep receptionist scenarios isolated in client memory, with pure helpers reusing booking validation and availability; never read or mutate saved salon bookings. Why: concept requests must not become appointments or collect data.

@@ -166,6 +166,9 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
+          <Link to="/receptionist" className="touch-link mt-3 text-sm text-champagne">
+            MissZero receptionist concept
+          </Link>
         </nav>
         <div className="text-sm">
           <p className="eyebrow text-champagne!">Visit us</p>

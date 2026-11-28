@@ -191,6 +191,23 @@ function Index() {
 
       <SocialGrid />
       <Testimonials />
+      <section className="border-y border-border bg-muted">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-5 py-12 md:px-8">
+          <div className="max-w-xl">
+            <p className="eyebrow">For salon owners · Simulated concept</p>
+            <h2 className="mt-4 text-3xl md:text-4xl">
+              When a missed call becomes a conversation.
+            </h2>
+            <p className="mt-4 text-muted-foreground">
+              Explore a MissZero receptionist concept with a fictional guest and sample appointment
+              request. No live SMS or AI.
+            </p>
+          </div>
+          <Button asChild variant="outline" className="min-h-12">
+            <Link to="/receptionist">Explore the receptionist demo</Link>
+          </Button>
+        </div>
+      </section>
       <section className="bg-blush px-5 py-20 text-center md:px-8">
         <h2 className="text-4xl md:text-5xl">A little time, just for you.</h2>
         <p className="mx-auto mt-5 max-w-xl text-foreground/75">

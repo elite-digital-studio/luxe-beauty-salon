@@ -16,6 +16,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as GiftCardsRouteImport } from './routes/gift-cards'
+import { Route as ReceptionistRouteImport } from './routes/receptionist'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StylistsRouteImport } from './routes/stylists'
@@ -55,6 +56,11 @@ const GiftCardsRoute = GiftCardsRouteImport.update({
   path: '/gift-cards',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReceptionistRoute = ReceptionistRouteImport.update({
+  id: '/receptionist',
+  path: '/receptionist',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
@@ -79,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/gift-cards': typeof GiftCardsRoute
+  '/receptionist': typeof ReceptionistRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stylists': typeof StylistsRoute
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/gift-cards': typeof GiftCardsRoute
+  '/receptionist': typeof ReceptionistRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stylists': typeof StylistsRoute
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/gift-cards': typeof GiftCardsRoute
+  '/receptionist': typeof ReceptionistRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stylists': typeof StylistsRoute
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/gallery'
     | '/gift-cards'
+    | '/receptionist'
     | '/services'
     | '/sitemap.xml'
     | '/stylists'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/gallery'
     | '/gift-cards'
+    | '/receptionist'
     | '/services'
     | '/sitemap.xml'
     | '/stylists'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/gallery'
     | '/gift-cards'
+    | '/receptionist'
     | '/services'
     | '/sitemap.xml'
     | '/stylists'
@@ -155,6 +167,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
   GiftCardsRoute: typeof GiftCardsRoute
+  ReceptionistRoute: typeof ReceptionistRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StylistsRoute: typeof StylistsRoute
@@ -211,6 +224,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GiftCardsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/receptionist': {
+      id: '/receptionist'
+      path: '/receptionist'
+      fullPath: '/receptionist'
+      preLoaderRoute: typeof ReceptionistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
@@ -243,6 +263,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,
   GiftCardsRoute: GiftCardsRoute,
+  ReceptionistRoute: ReceptionistRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StylistsRoute: StylistsRoute,

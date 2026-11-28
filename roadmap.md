@@ -19,4 +19,10 @@
 - [x] Add gift card preview and payment-free confirmation; update FAQ policies and salon metadata.
 - [x] Run regression tests (19 passed), automatic compilation (build OK) and desktop/mobile feature flows; no deployment.
 
+## MissZero receptionist concept
+- [x] Add a clearly simulated missed-call conversation with service, date, time, request and cancellation choices using existing booking rules.
+- [x] Link the concept from the salon site and back to Elite Digital Studio; preserve existing bookings and privacy.
+- [x] Run regression tests (23 passed) and desktop/mobile interaction checks (request, cancellation, restart, closing limits and booking link); unchanged storage, no outbound submissions, no page errors; compilation build OK. No publication.
+- Live connection requires verified MissZero missed-call/outbound SMS sandbox or API support, authorised phone and scheduling connections, secure credentials, consent/opt-out handling and privacy safeguards; none connected in this concept.
+
 Remaining release checks: physical iOS/Android devices, screen-reader use, external social previews and hosted production build.
