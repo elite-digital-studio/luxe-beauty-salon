@@ -30,9 +30,11 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Luxe Beauty Salon is a fictional portfolio demo: no backend; demo bookings live in browser localStorage only. Why: user forbade real bookings, payments and personal data collection.
+- Keep portfolio transactions client-side; persist only validated non-personal appointment fields. Contact, newsletter and gift-recipient inputs stay ephemeral. Why: demonstrate conversion flows without collecting data or taking payments.
 - Booking rules (hours, slots, validation) live in src/lib/booking.ts with tests in src/test/booking.test.ts. Why: keep logic pure and testable apart from UI.
-- Contact details are bracketed placeholders, never invented real addresses/phones/emails. Why: user requirement.
+- Centralize sample contact details, pricing, input schemas and calendar serialization in src/lib/salon-experience.ts. Why: keep cross-page business rules consistent and testable.
 - Restore browser bookings through the pure storage parser, never a JSON type cast. Why: damaged storage must not crash the booking page or restore extra fields.
 - Serve the existing font families through local Fontsource CSS. Why: preserve typography without third-party font requests.
 - Sitemap URLs derive from the router's explicit staticData.sitemap decisions; omit fallback lastmod values. Why: keep public-page discovery accurate without invented timestamps.
+
+- Store new generated media through asset pointers and use a shared comparison control for transformations. Why: keep imagery lightweight and keyboard-accessible.

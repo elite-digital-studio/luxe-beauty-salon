@@ -139,9 +139,22 @@
 }
 
 @layer base {
-  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
-  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
 }
 
 @utility eyebrow {
@@ -151,9 +164,15 @@
   text-transform: uppercase;
   color: var(--gold-ink);
 }
-@utility bg-blush-wash { background-image: var(--gradient-blush); }
-@utility bg-gold { background-image: var(--gradient-gold); }
-@utility shadow-soft { box-shadow: var(--shadow-soft); }
+@utility bg-blush-wash {
+  background-image: var(--gradient-blush);
+}
+@utility bg-gold {
+  background-image: var(--gradient-gold);
+}
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
 @utility touch-link {
   display: inline-flex;
   align-items: center;
@@ -161,6 +180,29 @@
   min-width: 44px;
 }
 
-@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-@utility animate-rise { animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@layer base {
+  input:not([type="checkbox"]):not([type="range"]),
+  textarea {
+    border-radius: var(--radius);
+  }
+}

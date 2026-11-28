@@ -6,6 +6,7 @@ export interface DemoBooking {
   stylistId: string;
   date: string; // YYYY-MM-DD
   time: string; // HH:MM
+  newClient?: true;
 }
 
 export const OPEN_MIN = 10 * 60;
@@ -44,9 +45,14 @@ export function stylistOffers(stylistId: string, serviceId: string): boolean {
 }
 
 /** 30-minute start slots where the full service fits before close and doesn't overlap the stylist's other demo bookings. */
-export function availableSlots(serviceId: string, stylistId: string, date: string, bookings: DemoBooking[]): string[] {
+export function availableSlots(
+  serviceId: string,
+  stylistId: string,
+  date: string,
+  bookings: DemoBooking[],
+): string[] {
   const sv = SERVICES.find((s) => s.id === serviceId);
-  if (!sv) return [];
+  if (!sv || !stylistOffers(stylistId, serviceId)) return [];
   const taken = bookings
     .filter((b) => b.stylistId === stylistId && b.date === date)
     .map((b) => {
@@ -61,6 +67,25 @@ export function availableSlots(serviceId: string, stylistId: string, date: strin
   return out;
 }
 
+/** Union of compatible stylists' times; assign one real team member at confirmation. */
+export function availableAnySlots(
+  serviceId: string,
+  date: string,
+  bookings: DemoBooking[],
+): string[] {
+  return [
+    ...new Set(STYLISTS.flatMap((s) => availableSlots(serviceId, s.id, date, bookings))),
+  ].sort();
+}
+export function resolveAvailableStylist(
+  serviceId: string,
+  date: string,
+  time: string,
+  bookings: DemoBooking[],
+): string | undefined {
+  return STYLISTS.find((s) => availableSlots(serviceId, s.id, date, bookings).includes(time))?.id;
+}
+
 /** Browser storage is untrusted; restore only well-formed, non-personal demo fields. */
 export function parseStoredBookings(raw: string | null): DemoBooking[] {
   if (!raw) return [];
@@ -70,33 +95,75 @@ export function parseStoredBookings(raw: string | null): DemoBooking[] {
     return data.flatMap((entry: unknown): DemoBooking[] => {
       if (!entry || typeof entry !== "object") return [];
       const row = entry as Record<string, unknown>;
-      const id = row["id"], serviceId = row["serviceId"], stylistId = row["stylistId"], date = row["date"], time = row["time"];
-      if (typeof id !== "string" || !id || typeof serviceId !== "string" || typeof stylistId !== "string" || typeof date !== "string" || typeof time !== "string") return [];
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || dateKey(parseDateKey(date)) !== date || !stylistOffers(stylistId, serviceId)) return [];
+      const id = row["id"],
+        serviceId = row["serviceId"],
+        stylistId = row["stylistId"],
+        date = row["date"],
+        time = row["time"];
+      if (
+        typeof id !== "string" ||
+        !id ||
+        typeof serviceId !== "string" ||
+        typeof stylistId !== "string" ||
+        typeof date !== "string" ||
+        typeof time !== "string"
+      )
+        return [];
+      if (
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+        dateKey(parseDateKey(date)) !== date ||
+        !stylistOffers(stylistId, serviceId)
+      )
+        return [];
       if (!availableSlots(serviceId, stylistId, date, []).includes(time)) return [];
-      return [{ id, serviceId, stylistId, date, time }];
+      return [
+        {
+          id,
+          serviceId,
+          stylistId,
+          date,
+          time,
+          ...(row["newClient"] === true ? { newClient: true as const } : {}),
+        },
+      ];
     });
   } catch {
     return [];
   }
 }
 
-export type BookingErrors = Partial<Record<"service" | "stylist" | "date" | "time" | "acknowledge", string>>;
+export type BookingErrors = Partial<
+  Record<"service" | "stylist" | "date" | "time" | "acknowledge", string>
+>;
 
 export function validateBooking(
-  draft: { serviceId?: string; stylistId?: string; date?: string; time?: string; acknowledged: boolean },
+  draft: {
+    serviceId?: string;
+    stylistId?: string;
+    date?: string;
+    time?: string;
+    acknowledged: boolean;
+  },
   bookings: DemoBooking[],
   today: Date,
 ): BookingErrors {
   const e: BookingErrors = {};
-  if (!draft.serviceId || !SERVICES.some((s) => s.id === draft.serviceId)) e.service = "Please choose a service.";
+  if (!draft.serviceId || !SERVICES.some((s) => s.id === draft.serviceId))
+    e.service = "Please choose a service.";
   if (!draft.stylistId) e.stylist = "Please choose a stylist.";
-  else if (draft.serviceId && !stylistOffers(draft.stylistId, draft.serviceId)) e.stylist = "This stylist doesn't offer the selected service.";
+  else if (draft.serviceId && !stylistOffers(draft.stylistId, draft.serviceId))
+    e.stylist = "This stylist doesn't offer the selected service.";
   if (!draft.date) e.date = "Please choose a date.";
-  else if (!isDateBookable(parseDateKey(draft.date), today)) e.date = "Choose a date from tomorrow up to 60 days ahead, Tuesday to Saturday.";
+  else if (!isDateBookable(parseDateKey(draft.date), today))
+    e.date = "Choose a date from tomorrow up to 60 days ahead, Tuesday to Saturday.";
   if (!draft.time) e.time = "Please choose a time.";
-  else if (draft.serviceId && draft.stylistId && draft.date && !availableSlots(draft.serviceId, draft.stylistId, draft.date, bookings).includes(draft.time))
+  else if (
+    draft.serviceId &&
+    draft.stylistId &&
+    draft.date &&
+    !availableSlots(draft.serviceId, draft.stylistId, draft.date, bookings).includes(draft.time)
+  )
     e.time = "That time is no longer available.";
-  if (!draft.acknowledged) e.acknowledge = "Please confirm you understand this is a demo booking.";
+  if (!draft.acknowledged) e.acknowledge = "Please agree to the cancellation policy.";
   return e;
 }

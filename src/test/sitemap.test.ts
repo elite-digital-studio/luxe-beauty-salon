@@ -5,9 +5,19 @@ import { routeTree } from "@/routeTree.gen";
 import { sitemapStaticPaths, sitemapXML } from "@/lib/sitemap";
 
 describe("portfolio sitemap", () => {
-  it("includes all eight public content pages and excludes the sitemap endpoint", () => {
+  it("includes all nine public content pages and excludes the sitemap endpoint", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    expect(sitemapStaticPaths(router)).toEqual(["/", "/about", "/book", "/contact", "/faq", "/gallery", "/services", "/stylists"]);
+    expect(sitemapStaticPaths(router)).toEqual([
+      "/",
+      "/about",
+      "/book",
+      "/contact",
+      "/faq",
+      "/gallery",
+      "/gift-cards",
+      "/services",
+      "/stylists",
+    ]);
   });
   it("uses the exact public origin without made-up modification dates", () => {
     const xml = sitemapXML("https://velvet-glow-salon-demo.lovable.app", [{ path: "/services" }]);
@@ -16,7 +26,9 @@ describe("portfolio sitemap", () => {
   });
   it("rejects external and query-bearing sitemap paths", () => {
     for (const path of ["//example.invalid", "/book?service=blowout", "/#main"]) {
-      expect(() => sitemapXML("https://velvet-glow-salon-demo.lovable.app", [{ path }])).toThrow("Invalid sitemap path");
+      expect(() => sitemapXML("https://velvet-glow-salon-demo.lovable.app", [{ path }])).toThrow(
+        "Invalid sitemap path",
+      );
     }
   });
 });

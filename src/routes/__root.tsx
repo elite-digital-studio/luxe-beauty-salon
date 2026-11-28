@@ -10,9 +10,10 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { DemoRibbon, SiteFooter, SiteHeader } from "../components/site/SiteHeader";
+import { DemoRibbon, SiteFooter, SiteHeader, MobileBookBar } from "../components/site/SiteHeader";
 
 function NotFoundComponent() {
   return (
@@ -83,10 +84,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Luxe Beauty Salon — Fictional concept salon website" },
-      { name: "description", content: "Luxe Beauty Salon is a fictional premium salon concept website and portfolio demo." },
-      { property: "og:title", content: "Luxe Beauty Salon — Fictional concept salon website" },
-      { property: "og:description", content: "A fictional premium salon concept website and portfolio demo." },
+      { title: "Velvet Glow Salon — Calgary Hair & Beauty" },
+      { name: "description", content: "Hair, colour, nails and skin care in Calgary’s Beltline." },
+      { property: "og:title", content: "Velvet Glow Salon — Calgary Hair & Beauty" },
+      { property: "og:description", content: "Considered hair and beauty care in Calgary." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -124,13 +125,20 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-background focus:px-4 focus:py-2">Skip to content</a>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-background focus:px-4 focus:py-2"
+      >
+        Skip to content
+      </a>
       <DemoRibbon />
       <SiteHeader />
       <main id="main">
         <Outlet />
       </main>
       <SiteFooter />
+      <MobileBookBar />
+      <Toaster />
     </QueryClientProvider>
   );
 }
