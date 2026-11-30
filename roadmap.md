@@ -26,3 +26,7 @@
 - Live connection requires verified MissZero missed-call/outbound SMS sandbox or API support, authorised phone and scheduling connections, secure credentials, consent/opt-out handling and privacy safeguards; none connected in this concept.
 
 Remaining release checks: physical iOS/Android devices, screen-reader use, external social previews and hosted production build.
+
+## Copy-only review
+- [x] Refine Canadian English, replace sentence dashes and retain fictional/demo disclosures without changing design or behaviour.
+- [x] All 23 regression tests passed. The eight requested pages plus Gift Cards and Receptionist have no overflow at 390px and 1280px, no sentence dashes and no runtime errors. Automatic compilation reports build OK. Nothing published.

@@ -14,7 +14,7 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     ...seo(
-      "Velvet Glow Salon — Hair & Beauty in Calgary",
+      "Velvet Glow Salon: Hair & Beauty in Calgary",
       "Discover considered hair, colour, nails and skin care at Velvet Glow Salon in Calgary’s Beltline. Explore the menu and book your appointment.",
     ),
     scripts: [
@@ -68,8 +68,8 @@ function Index() {
               <em className="text-blush-deep">Salon.</em>
             </h1>
             <p className="mt-8 max-w-md animate-rise text-lg text-muted-foreground">
-              A calm space for beautiful hair, luminous colour and a little time for yourself.
-              Thoughtful care, right here in Calgary’s Beltline.
+              A calm, unhurried space for hair, colour, nails and skin.
+              Thoughtful care in Calgary’s Beltline.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Link
@@ -145,10 +145,10 @@ function Index() {
           <div>
             <p className="eyebrow text-champagne!">The philosophy</p>
             <blockquote className="mt-6 font-display text-4xl leading-tight italic md:text-5xl">
-              “Unhurried appointments, honest advice, and finishes that feel like you — only more
-              so.”
+              “Unhurried appointments, honest advice, and finishes that feel like you, only more
+              polished.”
             </blockquote>
-            <p className="mt-6 text-primary-foreground/70">— The Velvet Glow philosophy</p>
+            <p className="mt-6 text-primary-foreground/70">Sample brand statement for this fictional concept</p>
             <Link
               to="/about"
               className="touch-link mt-10 text-sm tracking-[0.18em] text-champagne uppercase underline underline-offset-8"
@@ -200,7 +200,7 @@ function Index() {
             </h2>
             <p className="mt-4 text-muted-foreground">
               Explore a MissZero receptionist concept with a fictional guest and sample appointment
-              request. No live SMS or AI.
+              request. No live SMS or AI is used.
             </p>
           </div>
           <Button asChild variant="outline" className="min-h-12">

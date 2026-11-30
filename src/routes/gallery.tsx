@@ -16,16 +16,16 @@ export const Route = createFileRoute("/gallery")({
   staticData: { sitemap: true },
   head: () =>
     seo(
-      "Gallery — Velvet Glow Salon",
+      "Gallery: Velvet Glow Salon",
       "Explore Velvet Glow Salon’s colour, styling, nails and bridal gallery, including sample before-and-after transformations.",
     ),
   component: Gallery,
 });
 
 const items = [
-  { src: g1, alt: "Honey balayage waves against blush backdrop", tag: "Colour", tall: true },
+  { src: g1, alt: "Honey balayage waves against a blush backdrop", tag: "Colour", tall: true },
   { src: hero, alt: "Sculpted chignon in a softly lit salon", tag: "Styling", tall: false },
-  { src: g2, alt: "Nude almond gel manicure with gold jewelry", tag: "Nails", tall: true },
+  { src: g2, alt: "Nude almond gel manicure with gold jewellery", tag: "Nails", tall: true },
   { src: g4, alt: "Glossy dark bob with warm rim light", tag: "Cut", tall: true },
   { src: interior, alt: "Salon interior with gold mirrors", tag: "Space", tall: false },
   { src: g3, alt: "Bridal updo with pearls and dewy makeup", tag: "Bridal", tall: true },

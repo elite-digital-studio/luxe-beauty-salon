@@ -9,7 +9,7 @@ export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
   head: () =>
     seo(
-      "Visit & contact — Velvet Glow Salon",
+      "Visit & contact: Velvet Glow Salon",
       "Find Velvet Glow Salon in Calgary’s Beltline, view studio hours and parking information, or leave a message.",
     ),
   component: Contact,
@@ -62,9 +62,9 @@ function Contact() {
             <h2 className="text-3xl">Studio hours</h2>
             <dl className="mt-5 text-sm">
               {[
-                ["Tuesday–Friday", "10:00–19:00"],
-                ["Saturday", "10:00–19:00"],
-                ["Sunday–Monday", "Closed"],
+                ["Tuesday to Friday", "10:00 to 19:00"],
+                ["Saturday", "10:00 to 19:00"],
+                ["Sunday to Monday", "Closed"],
               ].map(([d, h]) => (
                 <div key={d} className="flex justify-between gap-4 border-b border-border py-3">
                   <dt>{d}</dt>
@@ -177,7 +177,7 @@ function Contact() {
               </p>
             )}
             <p className="mt-4 text-xs text-muted-foreground">
-              Preview only — nothing is sent or saved.
+              Preview only. Nothing is sent or saved.
             </p>
             <Button type="submit" className="mt-5 min-h-12 rounded-full px-8">
               Send message

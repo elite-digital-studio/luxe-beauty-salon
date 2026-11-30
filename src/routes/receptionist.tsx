@@ -20,7 +20,7 @@ export const Route = createFileRoute("/receptionist")({
   staticData: { sitemap: true },
   head: () =>
     seo(
-      "MissZero receptionist concept — Velvet Glow Salon",
+      "MissZero receptionist concept: Velvet Glow Salon",
       "Explore a simulated missed-call SMS appointment request for Velvet Glow Salon. Fictional conversation only; no live SMS, AI or real bookings.",
     ),
   component: Receptionist,
@@ -82,7 +82,7 @@ function Receptionist() {
         speaker: "receptionist",
         text: "Hi Maya! You’ve reached Velvet Glow Salon. Sorry we missed your call. Would you like to request an appointment?",
       },
-      { speaker: "customer", text: "Yes please — I’d love a little time at the salon." },
+      { speaker: "customer", text: "Yes, please. I’d love a little time at the salon." },
       { speaker: "receptionist", text: "Of course. Which service are you interested in?" },
     ]);
     setStep("service");
@@ -93,7 +93,7 @@ function Receptionist() {
         eyebrow="MissZero · Receptionist concept"
         title="Care that continues after a missed call."
       >
-        A fictional guest, a thoughtful follow-up, and an appointment request — a concept for busy
+        A fictional guest, a thoughtful follow-up, and an appointment request. A concept for busy
         salon owners.
       </PageIntro>
       <section
@@ -108,7 +108,7 @@ function Receptionist() {
           <p className="mt-5 text-muted-foreground">
             When the team is with a guest, a missed call can become a missed enquiry. This
             MissZero-inspired concept shows how a follow-up conversation could guide that enquiry
-            toward a salon-reviewed request.
+            towards a request for the salon to review.
           </p>
           <ul className="mt-8 space-y-6">
             {[
@@ -378,7 +378,7 @@ function Receptionist() {
           <p className="mt-5 max-w-3xl text-muted-foreground">
             Verified MissZero sandbox or API support for missed-call events and outbound SMS; a
             connected salon phone number; secure credentials; guest consent and opt-out handling;
-            and an authorised scheduling connection with staff review, conflict checks and privacy
+            and an authorized scheduling connection with staff review, conflict checks and privacy
             safeguards. None of these are connected here.
           </p>
           <Button asChild variant="outline" className="mt-6 min-h-12">

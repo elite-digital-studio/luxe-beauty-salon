@@ -28,7 +28,7 @@ export const Route = createFileRoute("/book")({
   }),
   head: () =>
     seo(
-      "Book an appointment — Velvet Glow Salon",
+      "Book an appointment: Velvet Glow Salon",
       "Reserve your preferred service, stylist and time at Velvet Glow Salon. New clients receive 15% off their first visit.",
     ),
   component: Book,
@@ -296,7 +296,7 @@ function Book() {
                 {stepTitle("02", "Stylist")}
                 <p className="mt-2 text-sm text-muted-foreground">
                   {service
-                    ? `Showing who offers ${service.category}.`
+                    ? `Stylists offering ${service.category} services.`
                     : "Choose a service first to see who offers it."}
                 </p>
                 <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -339,7 +339,7 @@ function Book() {
               <fieldset className={sectionCls}>
                 {stepTitle("03", "Date & time")}
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Studio hours: Tuesday–Saturday. Bookable from tomorrow up to 60 days ahead.
+                  Studio hours: Tuesday to Saturday. Choose a date from tomorrow up to 60 days ahead.
                 </p>
                 <div className="mt-6 inline-block rounded-sm border border-border bg-card">
                   <Calendar
@@ -373,7 +373,7 @@ function Book() {
                   </p>
                 ) : slots.length === 0 ? (
                   <p className="mt-4 text-sm text-muted-foreground">
-                    No times left on this date — try another day.
+                    No times are available on this date. Please try another day.
                   </p>
                 ) : (
                   <div
@@ -413,7 +413,7 @@ function Book() {
                   </label>
                 </div>
                 <p className="mb-5 text-sm text-muted-foreground">
-                  Please give {CANCELLATION_NOTICE_HOURS}-hour notice to cancel or reschedule.
+                  Please give at least {CANCELLATION_NOTICE_HOURS} hours’ notice to cancel or reschedule.
                   Extended colour and bridal services may require a deposit after consultation. No
                   deposit or payment is collected here.
                 </p>
@@ -469,7 +469,7 @@ function Book() {
                     className="flex justify-between gap-4 border-b border-primary-foreground/15 pb-3"
                   >
                     <dt className="text-primary-foreground/60">{k}</dt>
-                    <dd className="text-right">{v ?? "—"}</dd>
+                    <dd className="text-right">{v ?? "Not selected"}</dd>
                   </div>
                 ))}
               </dl>
@@ -574,7 +574,7 @@ function Summary({ b }: { b: DemoBooking }) {
         [
           "Price",
           sv
-            ? `${money(bookingPrice(b.serviceId, b.stylistId, !!b.newClient).total)} — no payment taken`
+            ? `${money(bookingPrice(b.serviceId, b.stylistId, !!b.newClient).total)} (no payment taken)`
             : "",
         ],
         ["Reference", b.id.toUpperCase()],

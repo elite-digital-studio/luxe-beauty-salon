@@ -16,7 +16,7 @@ export const Route = createFileRoute("/stylists")({
   staticData: { sitemap: true },
   head: () =>
     seo(
-      "Meet our team — Velvet Glow Salon",
+      "Meet our team: Velvet Glow Salon",
       "Meet the artists behind Velvet Glow Salon’s hair, colour, nails and skin care. Find your stylist and reserve an appointment.",
     ),
   component: Stylists,

@@ -12,7 +12,7 @@ export const Route = createFileRoute("/faq")({
   staticData: { sitemap: true },
   head: () => ({
     ...seo(
-      "Appointments & policies — Velvet Glow Salon",
+      "Appointments & policies: Velvet Glow Salon",
       "Answers to your questions about appointments, pricing, new-client offers and policies at Velvet Glow Salon.",
     ),
     scripts: [

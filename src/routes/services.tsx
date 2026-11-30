@@ -8,7 +8,7 @@ export const Route = createFileRoute("/services")({
   staticData: { sitemap: true },
   head: () =>
     seo(
-      "Services & pricing — Velvet Glow Salon",
+      "Services & pricing: Velvet Glow Salon",
       "Explore hair, colour, nails, skin and bridal services in Calgary, with CAD pricing by stylist level and appointment durations.",
     ),
   component: Services,
@@ -20,7 +20,7 @@ function Services() {
   return (
     <>
       <PageIntro eyebrow="The menu" title="Your next beauty ritual.">
-        Considered services, tailored to you. Prices in CAD, before tax; colour pricing is confirmed
+        Considered services, tailored to you. Prices are in CAD, before tax. Colour pricing is confirmed
         during your consultation.
       </PageIntro>
       <div className="mx-auto max-w-6xl px-5 py-14 md:px-8">

@@ -72,7 +72,7 @@ describe("Velvet Glow conversion rules", () => {
     const result = bookingCalendar(booking, new Date("2026-11-28T03:00:00Z"));
     expect(result).toContain("DTSTART;TZID=America/Edmonton:20261201T120000\r\n");
     expect(result).toContain("DTEND;TZID=America/Edmonton:20261201T130000\r\n");
-    expect(result).toContain("SUMMARY:Demo: Signature Cut & Style — Velvet Glow Salon");
+    expect(result).toContain("SUMMARY:Demo: Signature Cut & Style: Velvet Glow Salon");
     expect(result).toContain("No real appointment.");
     expect(result).toContain("STATUS:TENTATIVE");
   });

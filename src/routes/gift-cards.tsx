@@ -9,8 +9,8 @@ export const Route = createFileRoute("/gift-cards")({
   staticData: { sitemap: true },
   head: () =>
     seo(
-      "Gift cards — Velvet Glow Salon",
-      "Give a little time for beauty with Velvet Glow Salon gift cards. Choose $50, $100, $250 or a custom amount and personalise your preview.",
+      "Gift cards: Velvet Glow Salon",
+      "Give a little time for beauty with Velvet Glow Salon gift cards. Choose $50, $100, $250 or a custom amount and personalize your preview.",
     ),
   component: GiftCards,
 });
@@ -29,8 +29,8 @@ function GiftCards() {
   return (
     <>
       <PageIntro eyebrow="Gift cards" title="Give a moment of glow.">
-        For a celebration, a thank-you, or simply because. A beautiful little invitation to take
-        care.
+        For a celebration, a thank-you, or simply because. A thoughtful invitation to take
+        time for yourself.
       </PageIntro>
       <section className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:px-8 lg:grid-cols-2">
         <div className="self-start">
@@ -46,7 +46,7 @@ function GiftCards() {
             </div>
             <div className="my-8">
               <p className="font-display text-5xl">
-                {Number.isFinite(amount) && amount >= 0 && amount <= 1000 ? formatCad(amount) : "—"}
+                {Number.isFinite(amount) && amount >= 0 && amount <= 1000 ? formatCad(amount) : "…"}
               </p>
               <p className="mt-3 break-words">For {recipient.trim() || "someone lovely"}</p>
               <p className="mt-2 break-words text-sm text-primary-foreground/75">
@@ -121,7 +121,7 @@ function GiftCards() {
                     value={custom}
                     onChange={(e) => setCustom(e.target.value)}
                   />
-                  <span className="mt-2 block text-xs text-muted-foreground">$10–$1,000</span>
+                  <span className="mt-2 block text-xs text-muted-foreground">$10 to $1,000</span>
                 </label>
               )}
             </fieldset>
@@ -150,7 +150,7 @@ function GiftCards() {
               </p>
             )}
             <p className="mt-5 text-xs text-muted-foreground">
-              Demo purchase — no payment, delivery or saved recipient details.
+              Demo purchase only. No payment is taken, nothing is delivered and recipient details are not saved.
             </p>
             <Button type="submit" className="mt-6 min-h-12 w-full rounded-full">
               Purchase

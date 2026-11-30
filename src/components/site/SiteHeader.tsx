@@ -177,7 +177,7 @@ export function SiteFooter() {
             {SALON.phone}
           </a>
           <p className="mt-3 text-primary-foreground/75">
-            Tuesday–Saturday: 10:00–19:00
+            Tuesday to Saturday: 10:00 to 19:00
             <br />
             Sunday & Monday: Closed
           </p>
@@ -191,7 +191,7 @@ export function SiteFooter() {
               return;
             }
             setEmail("");
-            toast.success("You're on the list — demo signup only. Nothing was sent or saved.");
+            toast.success("You’re on the list. Demo signup only. Nothing was sent or saved.");
           }}
         >
           <label htmlFor="newsletter" className="eyebrow text-champagne!">
@@ -224,7 +224,8 @@ export function SiteFooter() {
         </form>
       </div>
       <div className="border-t border-primary-foreground/15 px-5 py-6 text-center text-xs text-primary-foreground/70">
-        Velvet Glow is a portfolio demo website. Bookings, reviews and details are samples.
+        Velvet Glow is a fictional portfolio demo. Bookings, reviews and details are samples.
+        Demo bookings stay in your browser. No payments are taken and no personal data is collected.
       </div>
     </footer>
   );

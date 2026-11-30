@@ -84,9 +84,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Velvet Glow Salon — Calgary Hair & Beauty" },
+      { title: "Velvet Glow Salon: Calgary Hair & Beauty" },
       { name: "description", content: "Hair, colour, nails and skin care in Calgary’s Beltline." },
-      { property: "og:title", content: "Velvet Glow Salon — Calgary Hair & Beauty" },
+      { property: "og:title", content: "Velvet Glow Salon: Calgary Hair & Beauty" },
       { property: "og:description", content: "Considered hair and beauty care in Calgary." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

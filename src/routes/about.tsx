@@ -6,7 +6,7 @@ export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
   head: () =>
     seo(
-      "Our story — Velvet Glow Salon",
+      "Our story: Velvet Glow Salon",
       "Discover the consultation-first philosophy behind Velvet Glow Salon in Calgary.",
     ),
   component: About,
@@ -29,7 +29,7 @@ function About() {
         <div className="self-center">
           <h2 className="text-4xl md:text-5xl">Our philosophy</h2>
           <p className="mt-6 text-lg text-muted-foreground">
-            A light-filled studio of blush velvet, ivory marble and soft gold — where every
+            A light-filled studio of blush velvet, ivory marble and soft gold. Every
             appointment begins with a conversation. We listen to your routine, your ideas and what
             makes you feel most like yourself.
           </p>

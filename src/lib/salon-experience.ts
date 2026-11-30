@@ -30,10 +30,10 @@ export function bookingPrice(serviceId: string, stylistId: string, newClient: bo
 }
 export const contactSchema = z.object({
   name: z.string().trim().min(1, "Please enter your name.").max(100),
-  email: z.email("Please enter a valid email.").max(255),
+  email: z.email("Please enter a valid email address.").max(255),
   message: z.string().trim().min(1, "Please enter a message.").max(1000),
 });
-export const newsletterSchema = z.email("Please enter a valid email.").max(255);
+export const newsletterSchema = z.email("Please enter a valid email address.").max(255);
 export const giftCardSchema = z.object({
   amount: z
     .number()
@@ -84,7 +84,7 @@ export function bookingCalendar(b: DemoBooking, now = new Date()): string {
       .replace(/\.\d{3}/, "")}`,
     `DTSTART;TZID=America/Edmonton:${compactDate}T${b.time.replace(":", "")}00`,
     `DTEND;TZID=America/Edmonton:${compactDate}T${endTime}`,
-    `SUMMARY:${icsEscape(`Demo: ${service.name} — Velvet Glow Salon`)}`,
+    `SUMMARY:${icsEscape(`Demo: ${service.name}: Velvet Glow Salon`)}`,
     `DESCRIPTION:${icsEscape(`Portfolio demo only. No real appointment. Selected stylist: ${stylist.name}.`)}`,
     "STATUS:TENTATIVE",
     "END:VEVENT",
