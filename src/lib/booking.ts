@@ -24,6 +24,18 @@ const toTime = (min: number) =>
 export const dateKey = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
+/** Calendar dates follow the salon timezone, not the guest's browser timezone. */
+export function edmontonToday(now = new Date()): Date {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Edmonton",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now);
+  const value = (type: string) => Number(parts.find((part) => part.type === type)?.value);
+  return new Date(value("year"), value("month") - 1, value("day"));
+}
+
 export const parseDateKey = (k: string) => {
   const [y, m, d] = k.split("-").map(Number);
   return new Date(y ?? 0, (m ?? 1) - 1, d ?? 1);

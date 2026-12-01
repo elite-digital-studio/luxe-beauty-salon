@@ -5,7 +5,7 @@ import { routeTree } from "@/routeTree.gen";
 import { sitemapStaticPaths, sitemapXML } from "@/lib/sitemap";
 
 describe("portfolio sitemap", () => {
-  it("includes all ten public content pages and excludes the sitemap endpoint", () => {
+  it("includes all nine public content pages and excludes the sitemap endpoint", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(sitemapStaticPaths(router)).toEqual([
       "/",
@@ -15,7 +15,6 @@ describe("portfolio sitemap", () => {
       "/faq",
       "/gallery",
       "/gift-cards",
-      "/receptionist",
       "/services",
       "/stylists",
     ]);

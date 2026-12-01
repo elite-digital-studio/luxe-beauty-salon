@@ -9,8 +9,9 @@ export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
   head: () =>
     seo(
-      "Visit & contact: Velvet Glow Salon",
-      "Find Velvet Glow Salon in Calgary’s Beltline, view studio hours and parking information, or leave a message.",
+      "Visit & contact: Luxe Beauty Salon",
+      "Find Luxe Beauty Salon in Old Strathcona, view studio hours and parking information, or leave a message.",
+      "/contact",
     ),
   component: Contact,
 });
@@ -21,13 +22,13 @@ function Contact() {
   return (
     <>
       <PageIntro eyebrow="Contact" title="We’d love to see you.">
-        A little calm in the heart of Calgary’s Beltline.
+        A little calm in the heart of Old Strathcona.
       </PageIntro>
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:px-8 lg:grid-cols-2">
         <div>
           <dl className="divide-y divide-border border-y border-border">
             {[
-              [MapPin, "Visit", SALON.address],
+              [MapPin, "Visit", SALON.location],
               [Phone, "Call", SALON.phone],
               [Mail, "Write", SALON.email],
             ].map(([Icon, label, text]) => {
@@ -55,15 +56,12 @@ function Contact() {
               );
             })}
           </dl>
-          <p className="mt-3 text-xs text-muted-foreground">
-            Sample contact details · no operating salon at this address.
-          </p>
           <div className="mt-8">
             <h2 className="text-3xl">Studio hours</h2>
             <dl className="mt-5 text-sm">
               {[
-                ["Tuesday to Friday", "10:00 to 19:00"],
-                ["Saturday", "10:00 to 19:00"],
+                ["Tuesday to Friday", "10 am to 7 pm"],
+                ["Saturday", "10 am to 7 pm"],
                 ["Sunday to Monday", "Closed"],
               ].map(([d, h]) => (
                 <div key={d} className="flex justify-between gap-4 border-b border-border py-3">
@@ -77,50 +75,22 @@ function Contact() {
             <p className="flex gap-3">
               <Car className="h-5 w-5 shrink-0 text-gold-ink" />
               <span>
-                Metered street parking and nearby public lots in the Beltline. Check posted
+                Metered street parking and nearby public lots in Old Strathcona. Check posted
                 restrictions and allow a few extra minutes.
               </span>
             </p>
             <p className="flex gap-3">
               <TrainFront className="h-5 w-5 shrink-0 text-gold-ink" />
               <span>
-                Downtown CTrain stops and local bus routes serve the area. Plan your journey with
-                Calgary Transit.
+                Local bus routes serve Old Strathcona. Plan your journey with Edmonton Transit
+                Service.
               </span>
             </p>
           </div>
         </div>
         <div>
-          <div
-            role="img"
-            aria-label="Illustrative map of Calgary’s Beltline area, not an exact salon location"
-            className="relative aspect-[4/3] overflow-hidden border border-border bg-muted"
-          >
-            <svg viewBox="0 0 600 450" className="h-full w-full text-background" aria-hidden="true">
-              <path
-                d="M0 100H600M0 210H600M0 340H600M90 0V450M260 0V450M430 0V450"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="24"
-              />
-              <path d="M0 410L600 0" fill="none" stroke="currentColor" strokeWidth="15" />
-            </svg>
-            <span className="absolute top-8 left-8 text-xs text-muted-foreground">12 AVE SW</span>
-            <span className="absolute bottom-8 right-8 text-xs text-muted-foreground">
-              17 AVE SW
-            </span>
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <MapPin className="h-10 w-10 fill-blush text-gold-ink" />
-              <p className="mt-2 bg-background px-4 py-2 font-display text-2xl">
-                Beltline · Calgary
-              </p>
-            </div>
-            <span className="absolute bottom-3 left-3 text-xs text-muted-foreground">
-              Illustrative area map
-            </span>
-          </div>
           <form
-            className="mt-10"
+            className="border-t border-champagne pt-8"
             noValidate
             onSubmit={(e) => {
               e.preventDefault();
@@ -176,9 +146,6 @@ function Contact() {
                 {error}
               </p>
             )}
-            <p className="mt-4 text-xs text-muted-foreground">
-              Preview only. Nothing is sent or saved.
-            </p>
             <Button type="submit" className="mt-5 min-h-12 rounded-full px-8">
               Send message
             </Button>

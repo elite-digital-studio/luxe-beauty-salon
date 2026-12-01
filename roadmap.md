@@ -30,3 +30,11 @@ Remaining release checks: physical iOS/Android devices, screen-reader use, exter
 ## Copy-only review
 - [x] Refine Canadian English, replace sentence dashes and retain fictional/demo disclosures without changing design or behaviour.
 - [x] All 23 regression tests passed. The eight requested pages plus Gift Cards and Receptionist have no overflow at 390px and 1280px, no sentence dashes and no runtime errors. Automatic compilation reports build OK. Nothing published.
+
+## Luxe Beauty Salon upgrade
+- [x] Rebrand identity, palette, fonts, disclosures and contact details; preserve the actual public URL.
+- [x] Remove receptionist and Instagram links; rebuild requested home, team, services, gallery, about, FAQ and gift-card presentation.
+- [x] Upgrade booking to five steps, running summary, blocked slots, deposit note, calendar, reschedule and cancel.
+- [x] Run updated rule tests and desktop/mobile flow checks; no publication.
+
+Luxe verification: 28 tests passed; nine pages checked at 320px, 390px and 1280px with no overflow or broken images. Desktop and mobile booking, discount, ICS, saved state, reschedule, disabled occupied slots, cancellation, service/stylist preselection, slider keyboard use, gift cards, contact and newsletter confirmations passed. No non-GET requests or page errors. Automatic compilation reports build OK. The existing published origin remains unchanged; changing branding does not create a new hosting URL. Physical-device, screen-reader and hosted release checks still await a future release; nothing published.

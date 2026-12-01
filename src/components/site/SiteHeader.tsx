@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X, Phone, Instagram, ArrowRight } from "lucide-react";
+import { Menu, X, Phone, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { SALON, newsletterSchema } from "@/lib/salon-experience";
@@ -15,22 +15,10 @@ export const NAV = [
   { to: "/contact", label: "Contact" },
 ] as const;
 export function DemoRibbon() {
-  const [visible, setVisible] = useState(true);
-  if (!visible) return null;
   return (
-    <div className="relative flex min-h-11 items-center justify-center bg-blush px-12 py-2 text-center text-sm">
-      <span>
-        New clients: <strong>15% off your first visit</strong>
-      </span>
-      <Button
-        variant="ghost"
-        size="icon"
-        className="absolute right-1 min-h-11 min-w-11"
-        aria-label="Dismiss new-client offer"
-        onClick={() => setVisible(false)}
-      >
-        <X />
-      </Button>
+    <div className="bg-secondary px-5 py-3 text-center text-xs leading-relaxed text-secondary-foreground">
+      Portfolio demo by Elite Digital Studio. Luxe Beauty Salon is not a real business; nothing is
+      booked or charged.
     </div>
   );
 }
@@ -42,11 +30,11 @@ export function SiteHeader() {
         <Link
           to="/"
           className="flex min-h-11 min-w-0 flex-col justify-center"
-          aria-label="Velvet Glow Salon, home"
+          aria-label="Luxe Beauty Salon, home"
         >
-          <span className="font-display text-2xl leading-none md:text-3xl">Velvet Glow</span>
-          <span className="mt-1 text-[0.6rem] tracking-[0.32em] text-gold-ink uppercase">
-            Salon · Calgary
+          <span className="font-display text-2xl leading-none md:text-3xl">Luxe</span>
+          <span className="mt-1 text-[0.6rem] tracking-normal text-gold-ink uppercase">
+            Beauty Salon · Edmonton
           </span>
         </Link>
         <nav aria-label="Main" className="hidden xl:block">
@@ -105,16 +93,21 @@ export function SiteHeader() {
   );
 }
 export function MobileBookBar() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  if (pathname === "/book") return null;
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-border bg-background/95 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
-      <Button asChild className="min-h-12 flex-1 rounded-full">
-        <Link to="/book">Book now</Link>
-      </Button>
-      <Button asChild variant="outline" className="min-h-12 rounded-full">
+    <div
+      aria-label="Quick booking"
+      className="fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-border bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
+    >
+      <Button asChild variant="outline" className="min-h-12">
         <a href={SALON.phoneHref}>
           <Phone />
           Call
         </a>
+      </Button>
+      <Button asChild className="min-h-12 flex-1 px-3">
+        <Link to="/book">Book an appointment</Link>
       </Button>
     </div>
   );
@@ -125,10 +118,12 @@ export function SiteFooter() {
     <footer className="mt-16 bg-primary pb-24 text-primary-foreground md:pb-0">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-2 md:px-8 lg:grid-cols-4">
         <div>
-          <p className="font-display text-3xl">Velvet Glow</p>
-          <p className="mt-1 text-xs tracking-[0.25em] text-champagne uppercase">Salon · Calgary</p>
+          <p className="font-display text-3xl">Luxe</p>
+          <p className="mt-1 text-xs tracking-normal text-primary-foreground uppercase">
+            Beauty Salon · Edmonton
+          </p>
           <p className="mt-6 text-sm text-primary-foreground/75">
-            Hair, colour and considered care in the heart of the Beltline.
+            Hair, colour and considered care in Old Strathcona.
           </p>
           <div className="mt-5 flex gap-2">
             <Button
@@ -136,18 +131,7 @@ export function SiteFooter() {
               variant="ghost"
               size="icon"
               className="min-h-11 min-w-11"
-              aria-label="Velvet Glow on Instagram"
-            >
-              <a href={SALON.instagram} target="_blank" rel="noreferrer">
-                <Instagram />
-              </a>
-            </Button>
-            <Button
-              asChild
-              variant="ghost"
-              size="icon"
-              className="min-h-11 min-w-11"
-              aria-label="Call Velvet Glow"
+              aria-label="Call Luxe"
             >
               <a href={SALON.phoneHref}>
                 <Phone />
@@ -156,28 +140,25 @@ export function SiteFooter() {
           </div>
         </div>
         <nav aria-label="Footer">
-          <p className="eyebrow text-champagne!">Explore</p>
+          <p className="eyebrow text-primary-foreground!">Explore</p>
           <ul className="mt-3 grid grid-cols-2 text-sm">
             {[...NAV, { to: "/book", label: "Book now" } as const].map((n) => (
               <li key={n.to}>
-                <Link to={n.to} className="touch-link hover:text-champagne">
+                <Link to={n.to} className="touch-link hover:text-primary-foreground">
                   {n.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <Link to="/receptionist" className="touch-link mt-3 text-sm text-champagne">
-            MissZero receptionist concept
-          </Link>
         </nav>
         <div className="text-sm">
-          <p className="eyebrow text-champagne!">Visit us</p>
-          <p className="mt-5 text-primary-foreground/75">{SALON.address}</p>
+          <p className="eyebrow text-primary-foreground!">Visit us</p>
+          <p className="mt-5 text-primary-foreground/75">{SALON.location}</p>
           <a href={SALON.phoneHref} className="touch-link">
             {SALON.phone}
           </a>
           <p className="mt-3 text-primary-foreground/75">
-            Tuesday to Saturday: 10:00 to 19:00
+            Tuesday to Saturday: 10 am to 7 pm
             <br />
             Sunday & Monday: Closed
           </p>
@@ -194,8 +175,8 @@ export function SiteFooter() {
             toast.success("You’re on the list. Demo signup only. Nothing was sent or saved.");
           }}
         >
-          <label htmlFor="newsletter" className="eyebrow text-champagne!">
-            The Velvet edit
+          <label htmlFor="newsletter" className="eyebrow text-primary-foreground!">
+            The Luxe edit
           </label>
           <p className="mt-5 text-sm text-primary-foreground/75">
             Fresh inspiration and a little salon news.
@@ -224,8 +205,8 @@ export function SiteFooter() {
         </form>
       </div>
       <div className="border-t border-primary-foreground/15 px-5 py-6 text-center text-xs text-primary-foreground/70">
-        Velvet Glow is a fictional portfolio demo. Bookings, reviews and details are samples.
-        Demo bookings stay in your browser. No payments are taken and no personal data is collected.
+        Luxe Beauty Salon is a portfolio demo by Elite Digital Studio. Nothing is booked, sent or
+        charged; contact and gift details are not saved.
       </div>
     </footer>
   );
@@ -243,19 +224,21 @@ export function PageIntro({
     <section className="bg-blush-wash">
       <div className="mx-auto max-w-7xl px-5 pt-16 pb-12 md:px-8 md:pt-24 md:pb-16">
         <p className="eyebrow animate-rise">{eyebrow}</p>
-        <h1 className="mt-5 max-w-3xl animate-rise text-5xl leading-[1.05] md:text-7xl">{title}</h1>
+        <h1 className="mt-5 max-w-3xl animate-rise text-4xl leading-[1.15] md:text-6xl">{title}</h1>
         {children && <div className="mt-6 max-w-2xl text-lg text-muted-foreground">{children}</div>}
       </div>
     </section>
   );
 }
-export const seo = (title: string, description: string) => ({
+export const seo = (title: string, description: string, path = "/") => ({
+  links: [{ rel: "canonical", href: `https://velvet-glow-salon-demo.lovable.app${path}` }],
   meta: [
     { title },
     { name: "description", content: description },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:type", content: "website" },
+    { property: "og:url", content: `https://velvet-glow-salon-demo.lovable.app${path}` },
     { name: "twitter:card", content: "summary_large_image" },
   ],
 });

@@ -12,8 +12,9 @@ export const Route = createFileRoute("/faq")({
   staticData: { sitemap: true },
   head: () => ({
     ...seo(
-      "Appointments & policies: Velvet Glow Salon",
-      "Answers to your questions about appointments, pricing, new-client offers and policies at Velvet Glow Salon.",
+      "Appointments & policies: Luxe Beauty Salon",
+      "Parking, deposits, cancellation, late arrivals and patch tests at Luxe Beauty Salon in Old Strathcona, Edmonton.",
+      "/faq",
     ),
     scripts: [
       {
@@ -60,10 +61,7 @@ function Faq() {
                 "Late arrivals",
                 "Let us know if you’re running late. We may need to shorten or reschedule your service to respect the next guest’s appointment.",
               ],
-              [
-                "Deposits",
-                "A deposit may be requested for extended colour and bridal appointments after consultation. No deposit or cancellation fee is collected on this portfolio website.",
-              ],
+              ["Deposits", "A $25 deposit secures your booking (demo, nothing is charged)."],
             ].map(([title, text]) => (
               <div key={title}>
                 <dt className="font-display text-2xl">{title}</dt>

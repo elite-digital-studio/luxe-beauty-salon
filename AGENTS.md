@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,15 +28,18 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Project rules
+
 - Keep portfolio transactions client-side; persist only validated non-personal appointment fields. Contact, newsletter and gift-recipient inputs stay ephemeral. Why: demonstrate conversion flows without collecting data or taking payments.
 - Booking rules (hours, slots, validation) live in src/lib/booking.ts with tests in src/test/booking.test.ts. Why: keep logic pure and testable apart from UI.
 - Centralize sample contact details, pricing, input schemas and calendar serialization in src/lib/salon-experience.ts. Why: keep cross-page business rules consistent and testable.
 - Restore browser bookings through the pure storage parser, never a JSON type cast. Why: damaged storage must not crash the booking page or restore extra fields.
-- Serve the existing font families through local Fontsource CSS. Why: preserve typography without third-party font requests.
+- Serve requested fonts through project-hosted asset pointers and @font-face CSS. Why: avoid new dependencies and third-party font requests.
 - Sitemap URLs derive from the router's explicit staticData.sitemap decisions; omit fallback lastmod values. Why: keep public-page discovery accurate without invented timestamps.
 
 - Store new generated media through asset pointers and use a shared comparison control for transformations. Why: keep imagery lightweight and keyboard-accessible.
-- Keep receptionist scenarios isolated in client memory, with pure helpers reusing booking validation and availability; never read or mutate saved salon bookings. Why: concept requests must not become appointments or collect data.
+- Keep booking as a five-step client-side wizard, with shared validation and atomic replacement on reschedule. Why: preserve collision rules and retain the original booking until the replacement is valid.
+- Retain the verified published origin in sitemap and canonical metadata until the hosting URL is actually changed. Why: a brand rename does not create a new domain.

@@ -47,9 +47,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
+        <h1 className="text-xl font-semibold text-foreground">This page didn't load</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
@@ -84,10 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Velvet Glow Salon: Calgary Hair & Beauty" },
-      { name: "description", content: "Hair, colour, nails and skin care in Calgary’s Beltline." },
-      { property: "og:title", content: "Velvet Glow Salon: Calgary Hair & Beauty" },
-      { property: "og:description", content: "Considered hair and beauty care in Calgary." },
+      { property: "og:site_name", content: "Luxe Beauty Salon" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

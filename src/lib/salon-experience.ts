@@ -3,15 +3,16 @@ import { SERVICES, STYLISTS } from "./salon-data";
 import type { DemoBooking } from "./booking";
 
 export const SALON = {
-  name: "Velvet Glow Salon",
-  address: "1212 8 Street SW, Calgary, AB T2R 1B7",
-  phone: "+1 403-555-0148",
-  phoneHref: "tel:+14035550148",
-  email: "hello@velvetglowsalon.example",
-  instagram: "https://www.instagram.com/velvetglowsalon/",
+  name: "Luxe Beauty Salon",
+  location: "Old Strathcona, Edmonton, Alberta",
+  phone: "(780) 555-0164",
+  phoneHref: "tel:+17805550164",
+  email: "hello@luxebeautysalon.example",
 };
 export const CANCELLATION_NOTICE_HOURS = 24;
 export const NEW_CLIENT_DISCOUNT = 0.15;
+export const DEMO_DEPOSIT_CAD = 25;
+export const GIFT_CARD_AMOUNTS = [50, 100, 150] as const;
 export const LEVELS = ["Stylist", "Senior", "Director"] as const;
 export type StylistLevel = (typeof LEVELS)[number];
 export function stylistLevel(id: string): StylistLevel {
@@ -59,7 +60,7 @@ export function bookingCalendar(b: DemoBooking, now = new Date()): string {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Velvet Glow Salon//Portfolio Demo//EN",
+    "PRODID:-//Luxe Beauty Salon//Portfolio Demo//EN",
     "CALSCALE:GREGORIAN",
     "BEGIN:VTIMEZONE",
     "TZID:America/Edmonton",
@@ -77,14 +78,14 @@ export function bookingCalendar(b: DemoBooking, now = new Date()): string {
     "END:STANDARD",
     "END:VTIMEZONE",
     "BEGIN:VEVENT",
-    `UID:${icsEscape(b.id)}@velvetglowsalon.example`,
+    `UID:${icsEscape(b.id)}@luxebeautysalon.example`,
     `DTSTAMP:${now
       .toISOString()
       .replace(/[-:]/g, "")
       .replace(/\.\d{3}/, "")}`,
     `DTSTART;TZID=America/Edmonton:${compactDate}T${b.time.replace(":", "")}00`,
     `DTEND;TZID=America/Edmonton:${compactDate}T${endTime}`,
-    `SUMMARY:${icsEscape(`Demo: ${service.name}: Velvet Glow Salon`)}`,
+    `SUMMARY:${icsEscape(`Demo: ${service.name}: Luxe Beauty Salon`)}`,
     `DESCRIPTION:${icsEscape(`Portfolio demo only. No real appointment. Selected stylist: ${stylist.name}.`)}`,
     "STATUS:TENTATIVE",
     "END:VEVENT",
@@ -99,7 +100,7 @@ export function downloadCalendar(b: DemoBooking) {
   const url = URL.createObjectURL(new Blob([calendar], { type: "text/calendar;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = "velvet-glow-appointment.ics";
+  link.download = "luxe-appointment.ics";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

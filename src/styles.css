@@ -8,12 +8,35 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import "@fontsource/cormorant-garamond/latin-400.css";
-@import "@fontsource/cormorant-garamond/latin-500.css";
-@import "@fontsource/cormorant-garamond/latin-400-italic.css";
-@import "@fontsource/jost/latin-300.css";
-@import "@fontsource/jost/latin-400.css";
-@import "@fontsource/jost/latin-500.css";
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/__l5e/assets-v1/97406451-bc81-448f-835d-8fb50cc76c9c/playfair-0.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/__l5e/assets-v1/44cf96fd-aaf8-49e1-91f0-27e00a5cc7a9/playfair-1.ttf) format("truetype");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/__l5e/assets-v1/4e769fc2-2f34-466e-a7b7-959c5679cfda/dm-sans-0.ttf) format("truetype");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/__l5e/assets-v1/16ba8637-1df4-40b8-b0f5-4d561cac65f3/dm-sans-1.ttf) format("truetype");
+}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -80,35 +103,35 @@
   --color-blush-deep: var(--blush-deep);
   --color-champagne: var(--champagne);
   --color-gold-ink: var(--gold-ink);
-  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
-  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
   --radius: 0.25rem;
-  --background: oklch(0.985 0.008 80);
-  --foreground: oklch(0.24 0.008 30);
-  --card: oklch(0.995 0.005 80);
-  --card-foreground: oklch(0.24 0.008 30);
-  --popover: oklch(0.995 0.005 80);
-  --popover-foreground: oklch(0.24 0.008 30);
-  --primary: oklch(0.27 0.008 30);
-  --primary-foreground: oklch(0.975 0.01 80);
-  --secondary: oklch(0.93 0.03 15);
-  --secondary-foreground: oklch(0.27 0.008 30);
-  --muted: oklch(0.955 0.015 40);
-  --muted-foreground: oklch(0.48 0.015 30);
-  --accent: oklch(0.74 0.08 75);
-  --accent-foreground: oklch(0.22 0.01 30);
-  --blush: oklch(0.88 0.045 12);
-  --blush-deep: oklch(0.68 0.08 10);
-  --champagne: oklch(0.74 0.08 75);
-  --gold-ink: oklch(0.5 0.08 70);
+  --background: oklch(0.9745715 0.00904108 78.282086);
+  --foreground: oklch(0.24935323 0.02251599 41.993927);
+  --card: oklch(0.99149087 0.00569711 84.565851);
+  --card-foreground: oklch(0.24935323 0.02251599 41.993927);
+  --popover: oklch(0.99149087 0.00569711 84.565851);
+  --popover-foreground: oklch(0.24935323 0.02251599 41.993927);
+  --primary: oklch(0.24935323 0.02251599 41.993927);
+  --primary-foreground: oklch(0.9745715 0.00904108 78.282086);
+  --secondary: oklch(0.85916257 0.02255109 10.674826);
+  --secondary-foreground: oklch(0.24935323 0.02251599 41.993927);
+  --muted: oklch(0.9378349 0.01108232 63.355525);
+  --muted-foreground: oklch(0.49151793 0.02439582 48.201906);
+  --accent: oklch(0.85916257 0.02255109 10.674826);
+  --accent-foreground: oklch(0.24935323 0.02251599 41.993927);
+  --blush: oklch(0.85916257 0.02255109 10.674826);
+  --blush-deep: oklch(0.55039122 0.05272811 5.710057);
+  --champagne: oklch(0.66405515 0.08313327 77.403773);
+  --gold-ink: oklch(0.49251492 0.0663417 68.529526);
   --destructive: oklch(0.55 0.19 27);
   --destructive-foreground: oklch(0.985 0.008 80);
-  --border: oklch(0.88 0.02 50);
-  --input: oklch(0.84 0.025 50);
-  --ring: oklch(0.62 0.09 70);
+  --border: oklch(0.86400539 0.02111654 67.543084);
+  --input: oklch(0.8004392 0.02687466 67.428529);
+  --ring: oklch(0.49251492 0.0663417 68.529526);
   --chart-1: oklch(0.68 0.08 10);
   --chart-2: oklch(0.74 0.08 75);
   --chart-3: oklch(0.27 0.008 30);
@@ -160,12 +183,12 @@
 @utility eyebrow {
   font-family: var(--font-sans);
   font-size: 0.72rem;
-  letter-spacing: 0.32em;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--gold-ink);
 }
 @utility bg-blush-wash {
-  background-image: var(--gradient-blush);
+  background-color: var(--muted);
 }
 @utility bg-gold {
   background-image: var(--gradient-gold);

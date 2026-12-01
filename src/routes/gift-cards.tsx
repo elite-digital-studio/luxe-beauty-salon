@@ -4,13 +4,14 @@ import { Gift, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageIntro, seo } from "@/components/site/SiteHeader";
 import { formatCad } from "@/lib/salon-data";
-import { giftCardSchema } from "@/lib/salon-experience";
+import { GIFT_CARD_AMOUNTS, giftCardSchema } from "@/lib/salon-experience";
 export const Route = createFileRoute("/gift-cards")({
   staticData: { sitemap: true },
   head: () =>
     seo(
-      "Gift cards: Velvet Glow Salon",
-      "Give a little time for beauty with Velvet Glow Salon gift cards. Choose $50, $100, $250 or a custom amount and personalize your preview.",
+      "Gift cards: Luxe Beauty Salon",
+      "Give a little time for beauty with Luxe Beauty Salon gift cards. Choose $50, $100, $150 or a custom amount and personalize your preview.",
+      "/gift-cards",
     ),
   component: GiftCards,
 });
@@ -29,23 +30,23 @@ function GiftCards() {
   return (
     <>
       <PageIntro eyebrow="Gift cards" title="Give a moment of glow.">
-        For a celebration, a thank-you, or simply because. A thoughtful invitation to take
-        time for yourself.
+        For a celebration, a thank-you, or simply because. A thoughtful invitation to take time for
+        yourself.
       </PageIntro>
       <section className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:px-8 lg:grid-cols-2">
         <div className="self-start">
           <div className="relative flex min-h-72 flex-col justify-between overflow-hidden rounded-lg border border-champagne bg-primary p-8 text-primary-foreground shadow-soft">
             <div className="flex justify-between">
               <p className="font-display text-3xl">
-                Velvet Glow
-                <span className="mt-1 block font-sans text-xs tracking-[0.25em] text-champagne uppercase">
+                Luxe
+                <span className="mt-1 block font-sans text-xs text-primary-foreground uppercase">
                   Salon · Gift card
                 </span>
               </p>
               <Gift className="h-7 w-7 text-champagne" />
             </div>
             <div className="my-8">
-              <p className="font-display text-5xl">
+              <p className="font-display text-5xl text-champagne">
                 {Number.isFinite(amount) && amount >= 0 && amount <= 1000 ? formatCad(amount) : "…"}
               </p>
               <p className="mt-3 break-words">For {recipient.trim() || "someone lovely"}</p>
@@ -53,11 +54,11 @@ function GiftCards() {
                 {message || "A little time, just for you."}
               </p>
             </div>
-            <p className="text-xs text-champagne">Portfolio preview · no monetary value</p>
+            <p className="text-xs text-primary-foreground">Portfolio preview · no monetary value</p>
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
-            Redeemable towards services in the sample salon experience. The new-client offer does
-            not apply to gift card purchases.
+            A gift of time for hair, colour, nails or skin care. The new-client offer does not apply
+            to gift card purchases.
           </p>
         </div>
         {confirmed ? (
@@ -96,7 +97,7 @@ function GiftCards() {
             <fieldset>
               <legend className="font-display text-3xl">Choose your gift</legend>
               <div className="mt-6 grid grid-cols-2 gap-3">
-                {([50, 100, 250, "custom"] as const).map((value) => (
+                {([...GIFT_CARD_AMOUNTS, "custom"] as const).map((value) => (
                   <Button
                     key={value}
                     variant={option === value ? "default" : "outline"}
@@ -105,7 +106,7 @@ function GiftCards() {
                     onClick={() => setOption(value)}
                     type="button"
                   >
-                    {value === "custom" ? "Custom amount" : formatCad(value)}
+                    {value === "custom" ? "Other" : formatCad(value)}
                   </Button>
                 ))}
               </div>
@@ -149,11 +150,8 @@ function GiftCards() {
                 {error}
               </p>
             )}
-            <p className="mt-5 text-xs text-muted-foreground">
-              Demo purchase only. No payment is taken, nothing is delivered and recipient details are not saved.
-            </p>
             <Button type="submit" className="mt-6 min-h-12 w-full rounded-full">
-              Purchase
+              Send gift card (demo)
             </Button>
           </form>
         )}

@@ -1,96 +1,97 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { SERVICES, formatCad, formatDuration, type ServiceCategory } from "@/lib/salon-data";
-import { LEVELS, priceForLevel } from "@/lib/salon-experience";
 import { Button } from "@/components/ui/button";
 import { PageIntro, seo } from "@/components/site/SiteHeader";
 export const Route = createFileRoute("/services")({
   staticData: { sitemap: true },
   head: () =>
     seo(
-      "Services & pricing: Velvet Glow Salon",
-      "Explore hair, colour, nails, skin and bridal services in Calgary, with CAD pricing by stylist level and appointment durations.",
+      "Services & pricing: Luxe Beauty Salon",
+      "Explore hair, colour, nails and skin care at Luxe Beauty Salon in Old Strathcona, Edmonton, with CAD pricing and appointment durations.",
+      "/services",
     ),
   component: Services,
 });
-const CATS: ServiceCategory[] = ["Hair", "Colour", "Nails", "Skin & Brows", "Bridal"];
-const categoryId = (c: ServiceCategory) => `cat-${c.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+const categories: { label: string; category: ServiceCategory }[] = [
+  { label: "Hair", category: "Hair" },
+  { label: "Colour", category: "Colour" },
+  { label: "Nails", category: "Nails" },
+  { label: "Skin", category: "Skin & Brows" },
+];
 function Services() {
-  const [category, setCategory] = useState<ServiceCategory | "All">("All");
+  const [category, setCategory] = useState<ServiceCategory>("Hair");
   return (
     <>
       <PageIntro eyebrow="The menu" title="Your next beauty ritual.">
-        Considered services, tailored to you. Prices are in CAD, before tax. Colour pricing is confirmed
-        during your consultation.
+        Considered care, tailored to you. All prices are from rates in CAD, before tax. Your final
+        rate is shown when you choose your stylist.
       </PageIntro>
-      <div className="mx-auto max-w-6xl px-5 py-14 md:px-8">
-        <div role="group" aria-label="Filter services" className="mb-12 flex flex-wrap gap-2">
-          {(["All", ...CATS] as const).map((c) => (
+      <section className="mx-auto max-w-6xl px-5 py-12 md:px-8">
+        <div
+          role="tablist"
+          aria-label="Service categories"
+          className="flex gap-2 overflow-x-auto border-b border-champagne pb-5"
+        >
+          {categories.map((c) => (
             <Button
-              key={c}
-              variant={category === c ? "default" : "outline"}
-              className="min-h-11 rounded-full px-5"
-              aria-pressed={category === c}
-              onClick={() => setCategory(c)}
+              key={c.label}
+              type="button"
+              role="tab"
+              id={`tab-${c.label}`}
+              aria-selected={category === c.category}
+              aria-controls="service-menu"
+              tabIndex={category === c.category ? 0 : -1}
+              variant={category === c.category ? "default" : "outline"}
+              className="min-h-12 shrink-0 px-7"
+              onClick={() => setCategory(c.category)}
+              onKeyDown={(e) => {
+                if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+                e.preventDefault();
+                const index = categories.findIndex((x) => x.category === category);
+                const next =
+                  categories[
+                    (index + (e.key === "ArrowRight" ? 1 : categories.length - 1)) %
+                      categories.length
+                  ];
+                if (next) {
+                  setCategory(next.category);
+                  document.getElementById(`tab-${next.label}`)?.focus();
+                }
+              }}
             >
-              {c}
+              {c.label}
             </Button>
           ))}
         </div>
-        {CATS.filter((c) => category === "All" || c === category).map((c) => (
-          <section key={c} aria-labelledby={categoryId(c)} className="mb-16">
-            <h2 id={categoryId(c)} className="border-b border-champagne pb-4 text-4xl">
-              {c}
-            </h2>
-            <ul>
-              {SERVICES.filter((s) => s.category === c).map((s) => {
-                const tiered = ["Hair", "Colour", "Bridal"].includes(s.category);
-                return (
-                  <li
-                    key={s.id}
-                    className="grid gap-6 border-b border-border py-8 md:grid-cols-[minmax(0,1fr)_auto]"
-                  >
-                    <div>
-                      <h3 className="text-2xl">{s.name}</h3>
-                      <p className="mt-2 text-muted-foreground">{s.description}</p>
-                      <p className="mt-3 text-sm text-gold-ink">
-                        {formatDuration(s.durationMin)} · consultation included
-                      </p>
-                    </div>
-                    <div className="md:text-right">
-                      <p className="font-display text-2xl">
-                        {tiered ? "from " : ""}
-                        {formatCad(s.priceCad)}
-                      </p>
-                      {tiered && (
-                        <div className="mt-3 flex flex-wrap gap-4 text-xs text-muted-foreground">
-                          {LEVELS.map((l) => (
-                            <span key={l}>
-                              {l}
-                              <span className="mt-1 block text-foreground">
-                                {formatCad(priceForLevel(s.priceCad, l))}
-                              </span>
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                      <Button asChild variant="outline" className="mt-4 min-h-11 rounded-full">
-                        <Link
-                          to="/book"
-                          search={{ service: s.id }}
-                          aria-label={`Book this: ${s.name}`}
-                        >
-                          Book this
-                        </Link>
-                      </Button>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
-      </div>
+        <div
+          role="tabpanel"
+          id="service-menu"
+          aria-labelledby={`tab-${categories.find((c) => c.category === category)?.label}`}
+        >
+          <ul>
+            {SERVICES.filter((s) => s.category === category).map((s) => (
+              <li
+                key={s.id}
+                className="grid items-center gap-5 border-b border-border py-8 md:grid-cols-[minmax(0,1fr)_auto]"
+              >
+                <div>
+                  <h2 className="text-2xl">{s.name}</h2>
+                  <p className="mt-2 text-sm text-muted-foreground">{s.description}</p>
+                  <p className="mt-4 text-sm">
+                    from {formatCad(s.priceCad)} CAD before tax · {formatDuration(s.durationMin)}
+                  </p>
+                </div>
+                <Button asChild variant="outline" className="min-h-12 justify-self-start px-6">
+                  <Link to="/book" search={{ service: s.id }}>
+                    Book this
+                  </Link>
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
     </>
   );
 }
