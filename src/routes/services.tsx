@@ -37,53 +37,100 @@ const categories: { label: string; category: ServiceCategory; intro: string }[] 
     category: "Skin & Brows",
     intro: "Gentle treatments for clear, comfortable skin and well-defined brows.",
   },
+  {
+    label: "Bridal & Occasions",
+    category: "Bridal",
+    intro: "Hair for weddings, events and the moments you'll want photographed.",
+  },
 ];
 
-const details: Record<string, { included: string[]; bestFor: string }> = {
+const details: Record<string, { blurb: string; included: string[]; bestFor: string }> = {
   "signature-cut": {
+    blurb:
+      "A cut planned around your hair type, your face shape and how much time you want to spend styling in the morning. You leave with a shape that is easy to recreate at home and grows out well.",
     included: ["Consultation", "Wash and scalp massage", "Precision cut", "Blow-dry finish"],
     bestFor: "Anyone wanting a fresh shape or a change in length.",
   },
   blowout: {
+    blurb:
+      "Hair is washed, dried and styled smooth or with soft movement. The finish looks polished and holds its shape through the day.",
     included: ["Wash and condition", "Heat protection", "Smooth or textured blow-dry"],
     bestFor: "Events, photos or a polished week ahead.",
   },
   "silk-treatment": {
+    blurb:
+      "A bond-building treatment for hair that feels dry or looks dull after colour and heat styling. Hair comes back softer, smoother and easier to comb.",
     included: ["Hair assessment", "Bond-building treatment", "Scalp massage", "Gloss and finish"],
     bestFor: "Dry, coloured or heat-styled hair that needs strength.",
   },
   balayage: {
+    blurb:
+      "Lightener is painted by hand to soften the line between your roots and the ends. You get a gradual brightness that grows out without a harsh regrowth line.",
     included: [
       "Colour consultation",
       "Hand-painted lightening",
       "Toner",
-      "Cut-free blow-dry finish",
+      "Blow-dry finish (cut not included)",
     ],
     bestFor: "Soft, low-maintenance brightness that grows out gently.",
   },
   gloss: {
+    blurb:
+      "A demi-permanent tone that settles faded or brassy colour and adds shine. Your colour looks refreshed and stays close to the shade you already have.",
     included: ["Tone check", "Demi-permanent gloss", "Blow-dry finish"],
     bestFor: "Refreshing faded or brassy colour between appointments.",
   },
   "root-colour": {
+    blurb:
+      "Colour is applied to the new growth at your roots and blended into the lengths. Regrowth and greys are covered, and the result matches the rest of your hair.",
     included: ["Shade consultation", "Root application", "Wash and condition", "Blow-dry finish"],
     bestFor: "Covering greys or regrowth on a regular schedule.",
   },
   "gel-manicure": {
+    blurb:
+      "Nails are shaped, the cuticles are tidied and gel polish is cured under a lamp. The colour dries hard and stays chip-free for up to two weeks.",
     included: ["Cuticle care", "Nail shaping", "Gel polish", "Hand cream finish"],
     bestFor: "Chip-resistant colour that lasts up to two weeks.",
   },
   "spa-pedicure": {
+    blurb:
+      "Feet are soaked, exfoliated and massaged before the nails are shaped and polished. Your feet feel soft and the polish is chosen with you.",
     included: ["Warm foot soak", "Exfoliation", "Foot and calf massage", "Polish of your choice"],
     bestFor: "Tired feet and anyone wanting a relaxing hour.",
   },
   "glow-facial": {
+    blurb:
+      "A facial that cleanses, gently exfoliates and hydrates skin that looks tired or feels tight. You leave with smoother, more comfortable skin that looks brighter.",
     included: ["Skin consultation", "Double cleanse", "Enzyme peel", "Massage and hydrating mask"],
     bestFor: "Dull or dehydrated skin needing a refresh.",
   },
   "brow-lamination": {
+    blurb:
+      "Brow hairs are set in a fuller, brushed-up position and then tinted to suit your hair. The shape stays defined and looks filled in for several weeks.",
     included: ["Brow mapping", "Lamination", "Tint", "Tidy and shape"],
     bestFor: "Sparse or unruly brows you want fuller and set.",
+  },
+  "bridal-trial": {
+    blurb:
+      "A practice run of your wedding hairstyle before the day itself. You see the look, adjust it, and leave knowing what will happen on the morning.",
+    included: [
+      "Style consultation",
+      "One or two sample looks",
+      "Adjustments until you are happy",
+      "Notes for the wedding morning",
+    ],
+    bestFor: "Brides who want to see and approve the look before the day.",
+  },
+  "event-updo": {
+    blurb:
+      "Hair is styled into a pinned or braided look for a wedding, gala or photographed event. The finish holds its shape from the ceremony to the end of the evening.",
+    included: [
+      "Style consultation",
+      "Pinned or braided finish",
+      "Setting spray for hold",
+      "Simple touch-up instructions",
+    ],
+    bestFor: "Weddings, galas and other events where you want your hair to stay in place.",
   },
 };
 
@@ -122,7 +169,7 @@ function Services() {
                 aria-controls="service-menu"
                 tabIndex={selected ? 0 : -1}
                 className={cn(
-                  "min-h-12 w-48 shrink-0 snap-start rounded-full border px-5 text-sm font-medium transition-colors",
+                  "min-h-12 w-48 shrink-0 snap-start rounded-full border px-5 text-sm font-medium",
                   selected
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-input bg-card text-foreground hover:border-gold-ink",
@@ -158,7 +205,7 @@ function Services() {
               return (
                 <li key={s.id} className="border-b border-border py-8">
                   <h2 className="text-2xl md:text-3xl">{s.name}</h2>
-                  <p className="mt-3 max-w-2xl text-foreground/85">{s.description}</p>
+                  <p className="mt-3 max-w-2xl text-foreground/85">{d?.blurb ?? s.description}</p>
                   {d && (
                     <div className="mt-5 grid gap-5 md:grid-cols-2">
                       <div>
