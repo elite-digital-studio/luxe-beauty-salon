@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# Luxe Beauty Salon 
+
+Create a standalone portfolio demo website named Luxe Beauty Salon, separate from Elite Digital Studio. Premium blush pink, ivory, champagne gold and charcoal, editorial beauty photography, elegant typography, responsive polished design. Build homepage, services with sample CAD pricing and durations, stylist profiles clearly fictional, gallery, about, FAQ, contact and fully interactive appointment demo with service/stylist/date/time selection, validation, confirmation and cancellation using local demo state; no real bookings, payments, personal data collection or invented real contact details. Clearly label fictional concept website and demo bookings. Add accessible navigation, mobile layout, SEO, and test all flows. Do not publish yet. Design to impress prospective salon website clients, not a generic template.
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://velvet-glow-salon-demo.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0228ef0f-fed2-42c0-97c2-205685f5e202).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
